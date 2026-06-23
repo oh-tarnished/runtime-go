@@ -61,8 +61,8 @@ func TestHTTPErrorHandler_MapsCodeAndEnvelope(t *testing.T) {
 	if env.Error.Code != http.StatusNotFound {
 		t.Errorf("envelope code = %d, want %d", env.Error.Code, http.StatusNotFound)
 	}
-	if env.Error.Status != "NotFound" {
-		t.Errorf("envelope status = %q, want NotFound", env.Error.Status)
+	if env.Error.Status != "NOT_FOUND" {
+		t.Errorf("envelope status = %q, want NOT_FOUND", env.Error.Status)
 	}
 	if env.Error.Message != "thing 42 not found" {
 		t.Errorf("envelope message = %q", env.Error.Message)
@@ -105,7 +105,7 @@ func TestHTTPErrorHandler_PlainError(t *testing.T) {
 	if rec.Code != http.StatusInternalServerError {
 		t.Errorf("status = %d, want 500", rec.Code)
 	}
-	if env.Error.Status != "Unknown" {
-		t.Errorf("envelope status = %q, want Unknown", env.Error.Status)
+	if env.Error.Status != "UNKNOWN" {
+		t.Errorf("envelope status = %q, want UNKNOWN", env.Error.Status)
 	}
 }

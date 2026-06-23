@@ -8,9 +8,17 @@ import (
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"github.com/oh-tarnished/runtime-go/grpc/shared"
+	"google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
+
+// statusName returns the canonical SCREAMING_SNAKE google.rpc.Code name for a
+// gRPC code (e.g. "NOT_FOUND"), which is the conventional form for REST error
+// bodies. gRPC code values are aligned with google.rpc.Code.
+func statusName(c codes.Code) string {
+	return code.Code(int32(c)).String()
+}
 
 // HTTPStatusFromCode converts a gRPC status code into the canonical HTTP
 // response status, re-exported from grpc-gateway for caller convenience.
@@ -38,7 +46,7 @@ type gatewayErrorBody struct {
 	// Code is the HTTP status code (e.g. 404), so REST clients can branch on it
 	// without needing to understand gRPC codes.
 	Code int `json:"code"`
-	// Status is the symbolic gRPC code name (e.g. "NOT_FOUND").
+	// Status is the canonical google.rpc.Code name (e.g. "NOT_FOUND").
 	Status string `json:"status"`
 	// Message is the human-readable error message from the gRPC status.
 	Message string `json:"message"`
@@ -78,7 +86,7 @@ func httpErrorHandler(ctx context.Context, mux *runtime.ServeMux, m runtime.Mars
 
 	body := gatewayError{Error: gatewayErrorBody{
 		Code:    httpStatus,
-		Status:  s.Code().String(),
+		Status:  statusName(s.Code()),
 		Message: s.Message(),
 		Details: details,
 	}}
