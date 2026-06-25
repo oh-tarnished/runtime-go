@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/machanirobotics/grpc-mcp-gateway/runtime"
 	"github.com/oh-tarnished/runtime-go/grpc/shared"
+	"github.com/the-protobuf-project/grpc-mcp-gateway/runtime"
 )
 
 // mcpEndpointInfo carries resolved endpoint details from the OnReady callback.
